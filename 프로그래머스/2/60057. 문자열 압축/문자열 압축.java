@@ -1,33 +1,35 @@
 class Solution {
     public int solution(String s) {
         int answer = Integer.MAX_VALUE;
-        int length = s.length();
-        for(int i=1; i<=length; i++) {
-            // i 단위로 자른다. 이전 문자열을 기록해둔다
-            String prev ="";
-            int count = 0;
-            String result = "";
-            for(int j=0; j<length; j+=i) {
-               
-                String m = s.substring(j,Math.min(j+i,length));
-                if(prev.equals(m)) count++;
+        
+        int size = s.length();        
+        
+        for (int i=1; i<=size; i++) {
+            StringBuilder sb = new StringBuilder();
+            
+            String prev = s.substring(0,i);
+            int count = 1;
+            int idx = i;
+           
+            while (idx + i <=s.length()) {
+                String cur = s.substring(idx,idx+i);
+                
+                if(prev.equals(cur)) {
+                    count++;
+                }
                 else {
-                    if(count>1) {
-                        result += count;
-                    }
-                    result+=prev;
-                    prev = m;
+                    if(count>1) sb.append(count);
+                    sb.append(prev);
+                    prev = cur;
                     count = 1;
                 }
+                idx += i;
             }
-            if(count>1) {
-                result+=count;
-            }
-            result+=prev;
-                    answer = Math.min(answer,result.length());
-
+            if (count>1) sb.append(count);
+            sb.append(prev);
+            sb.append(s.substring(idx));
+            answer = Math.min(answer, sb.length());
         }
         return answer;
-    }      
-
+    }
 }
